@@ -64,8 +64,9 @@ skill (the same mechanism as the bin-night notification).
 says "Time to change your toothbrush head."
 
 These are **not** scheduled by GitHub Actions. The toothbrush reminder runs
-from the "jobs" cron container on the Raspberry Pi at 09:00 on 1 January,
-April, July and October (`~/bin/toothbrush.sh`, which pulls a read-only clone
+from the "jobs" cron container on the Raspberry Pi at 17:00 on the 1st to 5th
+of January, April, July and October, so the first reminder is repeated on the
+following four days (`~/bin/toothbrush.sh`, which pulls a read-only clone
 at `~/repos/school-term-dates`, loads `NOTIFYME_ACCESS_CODE` from
 `~/secrets/bins.env` and logs to `~/logs/toothbrush.log`).
 
