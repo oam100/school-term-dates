@@ -56,6 +56,27 @@ python schools/<name>/term_dates.py
 python scripts/ics_export.py -i schools/<name>/term_dates.json -o schools/<name>/term_dates.ics
 ```
 
+## Reminders (Alexa)
+
+`reminders/` holds small Alexa notifications sent through the Notify Me
+skill (the same mechanism as the bin-night notification).
+`reminders/notify_alexa.py` is the generic sender; `reminders/toothbrush.py`
+says "Time to change your toothbrush head."
+
+These are **not** scheduled by GitHub Actions. The toothbrush reminder runs
+from the "jobs" cron container on the Raspberry Pi at 09:00 on 1 January,
+April, July and October (`~/bin/toothbrush.sh`, which pulls a read-only clone
+at `~/repos/school-term-dates`, loads `NOTIFYME_ACCESS_CODE` from
+`~/secrets/bins.env` and logs to `~/logs/toothbrush.log`).
+
+To run by hand:
+
+```
+python3 reminders/toothbrush.py --dry-run     # print, don't send
+NOTIFYME_ACCESS_CODE=... python3 reminders/toothbrush.py
+python3 reminders/notify_alexa.py "Any message" --title "Title" --dry-run
+```
+
 ## Local git credential
 
 If you want to push from a local machine (rather than waiting for the
